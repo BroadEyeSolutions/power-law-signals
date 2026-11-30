@@ -19,6 +19,25 @@ class ResolveSources(unittest.TestCase):
         self.assertEqual(r['source_basis'], 'form_default:WF-0001')
         self.assertEqual(r['medium_basis'], 'in_app:instagram')
 
+    def test_a_tag_is_never_organic(self):
+        # organic is a visit with no tags; a tag that says organic is dropped and the lead is read from its other evidence
+        r = resolve({'utm_source': 'facebook', 'utm_medium': 'organic'}, RULES, FORMS)
+        self.assertEqual((r['pro_category'], r['pro_source'], r['pro_medium']), ('Advertising', 'meta', 'zNAA'))
+        r = resolve({'utm_source': 'blog', 'utm_medium': 'organic'}, RULES, FORMS)
+        self.assertNotEqual(r['pro_category'], 'Organic')
+        self.assertNotEqual(r['pro_medium'], 'organic')
+        r = resolve({'utm_medium': 'organic', 'referral_url': 'https://www.google.com/', 'capture_url': 'https://example.com/contact/'}, RULES, FORMS)
+        self.assertEqual((r['pro_category'], r['pro_source'], r['pro_medium'], r['medium_basis']), ('Organic', 'google', 'organic', 'referrer:google.'))
+
+    def test_a_platform_tag_can_always_mean_paid(self):
+        self.assertEqual(resolve({'utm_source': 'facebook', 'utm_medium': 'facebook'}, RULES, FORMS)['pro_category'], 'Advertising')
+        self.assertEqual(resolve({'utm_source': 'facebook', 'utm_medium': 'content'}, RULES, FORMS)['pro_category'], 'Known')   # content is Known, never paid
+        paid = {**RULES, 'paid_when_tagged': ['meta', 'google']}
+        ref = {'referral_url': 'https://www.google.com/', 'capture_url': 'https://example.com/contact/'}
+        self.assertEqual(resolve(ref, paid, FORMS)['pro_category'], 'Organic')   # the referrer is the only reference
+        self.assertEqual(resolve({**ref, 'referral_url': 'https://www.facebook.com/', 'utm_medium': 'content'}, paid, FORMS)['pro_category'], 'Known')
+        self.assertEqual(resolve({**ref, 'utm_medium': 'cpc'}, paid, FORMS)['pro_category'], 'Advertising')
+
     def test_spellings_fold_into_one_vocabulary(self):
         r = resolve({'utm_source': 'Facebook', 'utm_medium': 'Instagram', 'utm_campaign': 'lead-gen'}, RULES, FORMS)
         self.assertEqual((r['pro_source'], r['pro_medium'], r['source_basis'], r['medium_basis']), ('meta', 'instagram', 'utm_source', 'utm_medium'))
@@ -54,7 +73,7 @@ class ResolveSources(unittest.TestCase):
         self.assertEqual((r['pro_category'], r['pro_source'], r['pro_medium']), ('Organic', 'google', 'organic'))
 
     def test_class_says_whether_an_investment_brought_it(self):
-        # Class sits above Category: Investments (ads, sponsorships, trade shows, referral partners), Inbound, zNAA
+        # Class sits above Category: Investments (ads, sponsorships, trade shows, partners), Inbound, zNAA
         paid = resolve({'utm_source': 'meta', 'utm_medium': 'fb', 'capture_url': 'example.com/apply/'}, RULES, FORMS)
         found = resolve({'form_id': 'WF-0003', 'referral_url': 'https://www.google.com/'}, RULES, FORMS)
         rep = resolve({'capture_method': 'manual'}, RULES, FORMS)
@@ -79,10 +98,13 @@ class ResolveSources(unittest.TestCase):
 
     def test_own_post_is_content_not_advertising(self):
         # A post on a platform that isn't an ad is tagged <platform> / content. Nothing is ever tagged organic.
-        r = resolve({'form_id': 'WF-0003', 'utm_source': 'meta', 'utm_medium': 'content'}, RULES, FORMS)
-        self.assertEqual((r['pro_category'], r['pro_source'], r['pro_medium']), ('Organic', 'meta', 'content'))
+        # Tagged but not paid is Known; Organic is only a visit with no tags.
         r = resolve({'form_id': 'WF-0003', 'utm_source': 'linkedin', 'utm_medium': 'content'}, RULES, FORMS)
-        self.assertEqual((r['pro_category'], r['pro_source'], r['pro_medium']), ('Organic', 'linkedin', 'content'))
+        self.assertEqual((r['pro_category'], r['pro_source'], r['pro_medium']), ('Known', 'linkedin', 'content'))
+        r = resolve({'form_id': 'WF-0003', 'utm_source': 'meta', 'utm_medium': 'content'}, RULES, FORMS)
+        self.assertEqual((r['pro_category'], r['pro_source'], r['pro_medium']), ('Known', 'meta', 'content'))
+        r = resolve({'form_id': 'WF-0003', 'utm_source': 'newsletter', 'utm_medium': 'email'}, RULES, FORMS)
+        self.assertEqual((r['pro_category'], r['pro_class']), ('Known', 'Inbound'))
 
     def test_tests_duplicates_and_out_of_scope_are_labeled_not_deleted(self):
         r = resolve({'utm_source': 'test'}, RULES, FORMS)
@@ -98,7 +120,8 @@ class ResolveSources(unittest.TestCase):
         self.assertEqual((r['pro_capture_method'], r['capture_method_basis'], r['pro_conversion_point']), ('Third Party API', 'form_map:LA-0001', 'LA-0001'))
         self.assertEqual(resolve({'capture_method': 'import'}, RULES, FORMS)['pro_category'], 'Legacy')
         self.assertEqual(resolve({'capture_method': 'manual'}, RULES, FORMS)['pro_category'], 'Direct Sales')
-        self.assertEqual(resolve({'capture_method': 'referral'}, RULES, FORMS)['pro_category'], 'Affiliate')
+        self.assertEqual(resolve({'capture_method': 'referral'}, RULES, FORMS)['pro_category'], 'Direct Sales')   # a referral is sales'
+        self.assertEqual(resolve({'utm_source': 'partner'}, RULES, FORMS)['pro_category'], 'Partner')            # a partner's lead isn't a referral
         r = resolve({'capture_method': 'carrier_pigeon'}, RULES, FORMS)
         self.assertEqual((r['pro_capture_method'], r['capture_method_basis']), ('carrier_pigeon', 'capture_method_unmapped'))
 

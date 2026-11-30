@@ -40,11 +40,14 @@ server/lead-endpoint.mjs  scores the lead, saves it to the submission store, for
 functions/lead.js         the same endpoint as a Cloudflare Pages Function
 gtm/README.md             the Google Tag Manager variables, triggers, tags and test cases
 examples/                 a complete example form, and its two thank-you pages
-maps/                     the map files: brand, capture method, form, source, medium, campaign and self-assessment question (SAID), keyed on raw values
-analysis/                 resolve_sources.py (PRO fields, through the maps), update_maps.py (new raw values, for review),
-                          and a generator for a synthetic lead book
+maps/                     the map files: brand, capture method, form, source, medium, campaign, status and self-assessment question (SAID), keyed on raw values
+analysis/                 progressive.py (progressive attribution on a CRM export, in one command), resolve_sources.py
+                          (PRO fields, through the maps), update_maps.py (new raw values, for review), suggest_maps.py and
+                          accept_suggestions.py (suggested map rows, and adding the ones you agree with), and generators
+                          for a synthetic lead book and a synthetic CRM export with a known answer
 templates/                capture fields, UTM vocabulary, tracking plan, funnel stages, lead statuses, signal register,
-                          tie-outs, CRM fields
+                          tie-outs, CRM fields, a column map, and column map presets for HubSpot, Salesforce, GoHighLevel,
+                          Zoho and Pipedrive exports
 tests/                    unit tests, and an end-to-end test of the example form in a real browser
 ```
 
@@ -69,6 +72,68 @@ python3 analysis/update_maps.py analysis/sample/leads.csv      # raw values the 
 ```
 
 The sample is synthetic. No real company, lead or account is in it. It isn't kept in the repository: the generator makes the same book every time.
+
+## Run it on your CRM export
+
+Progressive attribution in one command: every record in the export accounted for, one lead per person, a value at
+every layer from the best evidence each lead carries (or zNAA where there is none), and a list of what's broken in your
+tracking, largest first. It runs on your computer and sends nothing anywhere. Personal columns (names, emails, phones,
+addresses) are left out of every file it writes, and nothing is written back to your CRM.
+
+Start with the synthetic export. It's shaped like a real one and every trap in it is planted a known number of times,
+so you can see what each output means before you run your own:
+
+```
+python3 analysis/sample/generate_crm_export.py
+python3 analysis/progressive.py analysis/sample/crm_export.csv --column-map templates/column_map.csv --out report/
+```
+
+The [PROgressive Attribution](https://powerlawperformance.com/resources/progressive-attribution/) guide's illustrative
+book is here too, as a CRM export of 13,140 records. Run it and the report's own fields show the guide's numbers: 12,000
+leads after the 1,140 labeled records, the 4,950 records with no lead source, Brand 10,800, Web 7,200, the calls, events
+and lists, and `zNAA` where each trail stops. The script's opening lines say where each number shows up.
+
+```
+python3 analysis/sample/generate_guide_book.py
+python3 analysis/progressive.py analysis/sample/guide_book/crm_export.csv --column-map analysis/sample/guide_book/column_map.csv \
+    --maps analysis/sample/guide_book/maps --out report_guide/
+```
+
+Then your own export, as CSV or .xlsx (.xlsx needs `pip install openpyxl`). If it comes from HubSpot, Salesforce,
+GoHighLevel, Zoho or Pipedrive, start from that CRM's preset:
+
+```
+python3 analysis/progressive.py my_export.csv --crm hubspot --out report/
+```
+
+1. **Columns.** Your export's column names are matched to the blueprint's fields: your column map, then the preset,
+   then names that match loosely ("UTM Source", "utm_source__c", "Landing Page"). A capture URL, an IP address or a
+   user agent puts a lead on the website, since only a web submission carries them; the IP address is read as present
+   or not and never written anywhere. If none of the evidence the
+   resolver reads is found, it stops and says what's missing. Check `report/column_map_suggested.csv`, fill in what it
+   missed, save it as your own column map and pass it with `--column-map` from then on.
+2. **Statuses.** Every status and result code goes through `maps/MAP_STATUS.csv` to a label (Lead, Duplicate, Test,
+   Spam, OoS), a stage (lead, submitted, approved) and a fraud flag. Values the map doesn't know are listed in
+   `report/status_values_new.csv` and counted as plain leads until someone decides.
+3. **Suggestions.** `report/map_suggestions.csv` holds rows the maps could take, each with its reason: campaign names
+   that are one campaign written different ways, stages read from the status words, and spellings of a source or a
+   medium the maps already know. Put yes in the accept column of the ones you agree with (edit the readable name or
+   the stage first if it should be different), then:
+
+   ```
+   python3 analysis/accept_suggestions.py report/map_suggestions.csv            # what would be added
+   python3 analysis/accept_suggestions.py report/map_suggestions.csv --write    # back up the maps, then add
+   ```
+
+   For the raw values no suggestion covers, `python3 analysis/update_maps.py` lists them for you to fill in.
+4. **Run it again.** Each run starts from the export as it is. The maps carry every decision, so nothing in the data
+   is ever edited by hand.
+
+What's in `report/`: `before_after.html` (the raw view and the PRO view side by side, the tie-out, coverage and the
+fix list), `fix_list.csv` (each break, the records it touches, and where it gets fixed: a map, a form, the export or
+the ad platform's tracking template), `coverage.csv`, `field_inventory.csv`, `leads_resolved.csv`, `raw_view.csv` and
+`pro_view.csv` (monthly totals for a dashboard), `pro_view_detail.csv` (campaign, ad set and ad under the medium, with
+each one's last lead) and `campaign_map_use.csv` (what the campaign map merged).
 
 ## Deploy the endpoint
 

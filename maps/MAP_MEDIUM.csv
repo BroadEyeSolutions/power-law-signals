@@ -34,12 +34,8 @@ linkedin,sponsored_inmails,SPONSORED_INMAILS,verified,,2026-11-01,"Message Ads a
 linkedin,text_ad,TEXT_AD,verified,,2026-11-01,Text Ads
 linkedin,dynamic,DYNAMIC,verified,,2026-11-01,Dynamic Ads
 linkedin,content,content,verified,,2026-11-01,"Your own posts, not ads"
-linkedin,organic,organic,verified,,2026-11-01,"Legacy hand tag. New links are never tagged organic"
 newsletter,email,email,verified,,2026-11-01,
 meta,content,content,verified,,2026-11-01,"Your own posts, not ads"
-meta,organic,organic,verified,,2026-11-01,"Legacy hand tag. New links are never tagged organic"
-google,organic,organic,verified,,2026-11-01,"Legacy hand tag. New links are never tagged organic"
-microsoft,organic,organic,verified,,2026-11-01,"Legacy hand tag. New links are never tagged organic"
 tiktok,tiktok,TikTok,unverified,,2026-11-01,"TikTok's placement wording. __PLACEMENT__ sends it. Confirm against TikTok's first export"
 tiktok,pangle,Pangle,unverified,,2026-11-01,"TikTok's placement wording. Confirm against TikTok's first export"
 tiktok,global_app_bundle,Global App Bundle,unverified,,2026-11-01,"TikTok's placement wording. Confirm against TikTok's first export"

@@ -26,8 +26,8 @@ Tags carried in cookies or browser storage are the backup, for the visitors who 
 | **PRO Capture Group** | Did it come from the website? | Web, Non-Web | The capture URL, then `MAP_CAPTURE` |
 | **PRO Capture Method** | How did it get into the CRM? | Web Form, Live Chat, Inbound Call, Referral, Third Party API, List, Manual Entry | `MAP_CAPTURE`, from the hard-coded capture method on the record or the form's row |
 | **PRO Conversion Point** | Through which door, exactly? | The form ID (`WF-0001`), tracking number, chat or partner, named in the form map | `MAP_FORM` |
-| **PRO Class** | Did an investment bring it? | Investments (what you pay or partner for: ads, sponsorships, trade shows, referral partners), Inbound (what arrived with none), `zNAA` | The category, through `category_class` in the rules file, so a business can move one |
-| **PRO Category** | What kind of investment brought it? | Advertising, Affiliate, Organic, Direct Sales, Legacy, `zNAA` | Rules on the fields around it |
+| **PRO Class** | Did an investment bring it? | Investments (what you pay or partner for: ads, sponsorships, trade shows, partners), Inbound (what arrived with none), `zNAA` | The category, through `category_class` in the rules file, so a business can move one |
+| **PRO Category** | What kind of investment brought it? | Advertising, Partner, Known (tagged but not paid: your own posts, your email), Organic (arrived with no tags), Direct Sales, Legacy, `zNAA` | Rules on the fields around it |
 | **PRO Source** | Which platform or channel? | `meta`, `google`, `microsoft`, `linkedin`, `newsletter` … | `MAP_SOURCE` |
 | **PRO Medium** | The first cut of that platform's spend, in the exact value its own spend report uses | Meta (Platform): `facebook`, `instagram`, `messenger`, `audience_network` · Google (Campaign type): `Search`, `Display`, `Video`, `Performance Max`, `Demand Gen`, `Shopping` · LinkedIn (campaign type): `SPONSORED_UPDATES`, `SPONSORED_INMAILS`, `TEXT_AD`, `DYNAMIC` · `content` (your own posts that aren't ads), `organic` (a visit with no tags, sourced from its referrer: set by PRO, never a tag), `email` | `MAP_MEDIUM`, keyed on the source and the raw medium |
 | **PRO Campaign** | Which campaign? | The campaign's reporting name, with its `campaign_key` | `MAP_CAMPAIGN`, by ID first, then by name |
@@ -79,7 +79,9 @@ The capture URL is the clearest case. If every web form and chat submission writ
 |---|---|---|
 | Web | The lead has a capture URL | `capture_url` |
 | Web, with a gap | No capture URL, but the hard-coded capture method says web form or chat. A capture gap to fix at the form | `capture_method_no_url` |
-| Non-Web | No capture URL, and nothing says web | `no_capture_url` |
+| Web, by its IP address | No capture URL and no web capture method, but the lead carries the visitor's IP address. Only a web submission sends one. It's read as present or not, and the address itself is never reported | `ip_address` |
+| Web, by its user agent | The same for the browser's user agent: only a visit to a web page sends one | `user_agent` |
+| Non-Web | No capture URL, no IP address, no user agent, and nothing says web | `no_capture_url` |
 
 Web and Non-Web then become two cohorts to read through every funnel stage, from the lead through MQL, SAL, SQL and SQO to closed won ([section 1](01-the-chain.md)). Non-Web leads stop hiding inside "unknown", and their own stage rates show up beside the website's. Split them by Capture Method next, and the calls, referrals and rep-entered leads each get their own line. The fields are on every lead, so any reporting tool can read the funnel by them. ABPRO_ reads it by cohort.
 

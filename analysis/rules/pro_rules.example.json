@@ -41,10 +41,11 @@
   ],
   "_website_source": "The source for a web lead with no tags, click ID, form default, browser hint or referrer, grouped by its form ID. Use website, or your site's own domain. Its medium stays zNAA. A visit sourced from its referrer gets the medium organic.",
   "website_source": "website",
-  "_category_class": "Class, the first cut under the capture method: did an investment bring the lead? Investments are what you pay or partner for (ads, sponsorships, trade shows, referral partners), Inbound what arrived with none. Move a category, or a whole source through its category, by changing this list.",
+  "_category_class": "Class, the first cut under the capture method: did an investment bring the lead? Investments are what you pay or partner for (ads, sponsorships, trade shows, partners), Inbound what arrived with none. Move a category, or a whole source through its category, by changing this list.",
   "category_class": {
     "Advertising": "Investments",
-    "Affiliate": "Investments",
+    "Partner": "Investments",
+    "Known": "Inbound",
     "Organic": "Inbound",
     "Direct Sales": "Inbound",
     "Legacy": "Inbound"
@@ -111,5 +112,7 @@
       "source": "linkedin",
       "medium": "organic"
     }
-  ]
+  ],
+  "_paid_when_tagged": "Sources where a paid medium tag makes a visit paid even when the only other evidence is the referrer (a Google referrer with utm_medium=cpc is paid; a Google referrer alone is organic). A tag of a platform in advertising_sources is always paid, unless its medium is content: content (your own posts) and email are Known. A tag that says organic is never read as organic: organic is a visit with no tags.",
+  "paid_when_tagged": ["meta", "google"]
 }

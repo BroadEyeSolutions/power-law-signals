@@ -24,6 +24,6 @@ tiktok,content,"Your own TikTok posts and profile links, not ads",static
 linkedin,content,"Your own LinkedIn posts and profile links, not ads",static
 meta,content,"Your own posts on Facebook or Instagram, not ads",static
 newsletter,email,Your own newsletter,static
-partner,<partner id>,A partner or affiliate link,static per partner
+partner,<partner id>,A partner's link,static per partner
 <the referrer's source>,organic,"A visit with no tags, sourced from its referrer. Set by PRO, never used as a tag",not tagged
 <where it's printed>,offline,"A QR code or link on a printed piece",static per piece

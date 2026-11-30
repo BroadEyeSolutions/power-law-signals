@@ -1,0 +1,11 @@
+export_column,field,notes
+Lead - ID,lead_id,Check against your export: Pipedrive puts the item in front of each field name
+ID,lead_id,
+Person - ID,person_id,One person across leads
+Lead - Lead created,received_at,Check against your export
+Lead created,received_at,
+Lead - Source,capture_method,"Web forms, Chatbot, Prospector, Manually created, Import ...: map your values in maps/MAP_CAPTURE.csv"
+Source,capture_method,
+UTM Source,utm_source,Custom fields
+UTM Medium,utm_medium,
+UTM Campaign,utm_campaign,

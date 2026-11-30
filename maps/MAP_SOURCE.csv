@@ -22,4 +22,5 @@ tiktok,tiktok,verified,,2026-11-01,
 tt,tiktok,verified,,2026-11-01,"Old spelling, folded"
 newsletter,newsletter,verified,,2026-11-01,
 partner,partner,verified,,2026-11-01,
-referral,partner,verified,,2026-11-01,"Old spelling, folded"
+new_order,not_a_source,verified,,2026-11-28,"A store event some e-commerce integrations write into the source field. Read as missing, so the next evidence decides"
+abandoned_cart,not_a_source,verified,,2026-11-28,Same

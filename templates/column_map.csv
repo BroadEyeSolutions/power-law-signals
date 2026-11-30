@@ -1,0 +1,18 @@
+export_column,field,notes
+Contact ID,lead_id,The record's own ID
+Person ID,person_id,"The ID that stays the same when one person submits again (the CRM's contact ID across submissions), so one person is one lead"
+Created Date,received_at,When the record was created
+Page URL,capture_url,The page the form was sent from
+Referrer,referral_url,
+Form ID,form_id,"The form's own ID, a short list of values. Not the form tool's entry number, which is different on every row"
+UTM Source,utm_source,
+UTM Medium,utm_medium,
+UTM Campaign,utm_campaign,
+Ad ID,utm_adid,Some templates send the ad ID in another tag: map whichever column holds it
+GCLID,gclid,
+FBCLID,fbclid,
+User Agent,user_agent,
+Lead Status,lead_status,Through maps/MAP_STATUS.csv
+Result Code,result_code,Through maps/MAP_STATUS.csv
+Submitted Date,submitted_at,A date here means the lead reached submitted
+IP Address,ip_address,"Read as present or not: only a web submission carries one. The address itself is never written anywhere"

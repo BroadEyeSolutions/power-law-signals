@@ -1,0 +1,12 @@
+export_column,field,notes
+Lead ID,lead_id,
+Created Date,received_at,
+Lead Status,lead_status,"Open - Not Contacted, Working - Contacted, Closed - Converted, Closed - Not Converted: starter rows are in maps/MAP_STATUS.csv"
+Lead Source,capture_method,"The default picklist (Web, Phone Inquiry, Partner Referral, Purchased List, Other) says how the lead arrived: starter rows are in maps/MAP_CAPTURE.csv"
+Converted Date,submitted_at,Converted to an opportunity. Map your own submitted and approved dates if you keep them
+UTM Source,utm_source,Custom fields: UTM_Source__c and the like match on their own
+UTM Medium,utm_medium,
+UTM Campaign,utm_campaign,
+UTM Content,utm_content,
+UTM Term,utm_term,
+GCLID,gclid,Custom field

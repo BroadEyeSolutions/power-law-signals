@@ -10,3 +10,7 @@ maps/_backup/
 *_resolved.csv
 playwright-report/
 test-results/
+report/
+analysis/sample/*.json
+analysis/sample/guide_book/
+report_guide/

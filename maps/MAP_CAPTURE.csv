@@ -8,10 +8,17 @@ lead_ad,Third Party API,Non-Web,verified,,2026-11-01,"Retired raw value for an a
 instant_form,Third Party API,Non-Web,verified,,2026-11-01,Same as lead_ad
 phone_call,Inbound Call,Non-Web,verified,,2026-11-01,"An inbound call, by tracking number"
 inbound_call,Inbound Call,Non-Web,verified,,2026-11-01,Same
-partner_referral,Referral,Non-Web,verified,,2026-11-01,"A partner, affiliate or customer sent it"
-referral,Referral,Non-Web,verified,,2026-11-01,Same
+referral,Referral,Non-Web,verified,,2026-11-29,"Tagged as a referral: a customer or contact sent it, usually for a known rebate or payout, and sales works it (Direct Sales). A rep's other entries are manual. A partner's lead isn't a referral: its source is the partner"
 api,Third Party API,Non-Web,verified,,2026-11-01,"Delivered by an integration straight into the CRM: an ad platform's own lead form (Meta's instant form, Google's lead form) or a partner's feed"
 import,List,Non-Web,verified,,2026-11-01,A list loaded into the CRM
 list,List,Non-Web,verified,,2026-11-01,Same
 manual,Manual Entry,Non-Web,verified,,2026-11-01,"A rep keyed it in: an event, a business card, a walk-in, self-sourced"
 manual_entry,Manual Entry,Non-Web,verified,,2026-11-01,Same
+phone_inquiry,Inbound Call,Non-Web,verified,,2026-11-28,Salesforce Lead Source default
+purchased_list,List,Non-Web,verified,,2026-11-28,Salesforce Lead Source default
+web_forms,Web Form,Web,verified,,2026-11-28,Pipedrive lead source
+manually_created,Manual Entry,Non-Web,verified,,2026-11-28,Pipedrive lead source
+form,Web Form,Web,verified,,2026-11-28,As GoHighLevel and others name it
+cold_call,Manual Entry,Non-Web,verified,,2026-11-28,Zoho Lead Source default: a rep called out and keyed it in
+trade_show,Manual Entry,Non-Web,verified,,2026-11-28,Zoho Lead Source default: a rep keyed it in
+web_download,Web Form,Web,verified,,2026-11-28,Zoho Lead Source default

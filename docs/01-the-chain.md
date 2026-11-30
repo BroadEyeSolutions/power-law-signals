@@ -71,14 +71,14 @@ The **capture method** says what kind of door it was, and so how the lead got in
 | `web_form` | Web Form | Web | Form ID, capture URL, session ID, event ID, the tracking fields, user agent and IP |
 | `chat` | Live Chat | Web | Capture URL (the page the chat was opened on), the conversation ID |
 | `phone_call` | Inbound Call | Non-Web | The tracking number dialled, the call ID |
-| `referral` | Referral | Non-Web | The partner or referrer ID |
+| `referral` | Referral | Non-Web | The referrer's ID: the customer or contact who sent it, usually owed a known rebate or payout. A rep's other entries are `manual` |
 | `api` | Third Party API | Non-Web | The sender (the platform or the partner) and its own lead ID, plus the form ID for a platform's lead form. An ad platform's own form is online, but it isn't your website |
 | `import` | List | Non-Web | The import batch |
 | `manual` | Manual Entry | Non-Web | The rep, and why (an event, a business card, a walk-in) |
 
 PRO reads the raw value through the capture map (`maps/MAP_CAPTURE.csv`), so a CRM that already says "Inbound Phone" or "Zapier/API" maps into the same vocabulary without anyone editing a record.
 
-**Capture Group** has two values, Web and Non-Web, and the capture URL decides it, not the label. Every web and chat lead writes the page it was sent from. Once that's true without exception, a lead with no capture URL didn't come from the website, whatever else it says ([section 6](06-raw-source-and-pro-source.md)).
+**Capture Group** has two values, Web and Non-Web, and the capture URL decides it, not the label. Every web and chat lead writes the page it was sent from. Once that's true without exception, a lead with no capture URL didn't come from the website, whatever else it says, unless it carries the visitor's IP address or user agent, which only a web submission sends ([section 6](06-raw-source-and-pro-source.md)).
 
 **Brand** is hard-coded the same way. Every form writes the brand it belongs to, so leads from a sub-brand's site, a second brand or a company the business bought can be cut apart from the main brand's before anything else is read.
 

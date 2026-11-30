@@ -12,15 +12,17 @@ Three layers, and only the last one is reported:
     pro_brand             the first cut        Brand (the main brand) or Non-Brand (sub-brands, other brands and sites
                                                the business launched or bought), from the brand hard-coded on the form,
                                                then the capture URL's domain (MAP_BRAND)
-    pro_capture_group     Web or Non-Web       a capture URL means the website. If every web and chat submission writes
-                                               one, a lead without it didn't come from the site
+    pro_capture_group     Web or Non-Web       a capture URL means the website, and so does an IP address or a user agent:
+                                               only a web submission carries them. If every web and chat submission writes
+                                               them, a lead with none of them didn't come from the site
     pro_capture_method    how it got into      Web Form, Live Chat, Inbound Call, Referral, Third Party API,
                           the CRM              List, Manual Entry (MAP_CAPTURE, from the record or the form's row)
     pro_conversion_point  which door           the form ID (or tracking number, chat, partner): the specific conversion
                                                point, named in MAP_FORM
-    pro_class             did an investment    Investments (ads, sponsorships, trade shows, referral partners), Inbound
+    pro_class             did an investment    Investments (ads, sponsorships, trade shows, partners), Inbound
                           bring it             (what arrived with none), zNAA, from the category (rules: category_class)
-    pro_category          kind of investment   Advertising, Affiliate, Organic, Direct Sales, Legacy, zNAA
+    pro_category          kind of investment   Advertising, Partner, Known (tagged, not paid: own posts, email), Organic
+                                               (arrived with no tags), Direct Sales, Legacy, zNAA
     pro_source            platform or channel  meta, google, microsoft ... (MAP_SOURCE)
     pro_medium            where on it          the platform's own report value: meta facebook, instagram ...  ·  google Search, Performance Max ... (MAP_MEDIUM)
     pro_campaign          the campaign         by its id, then its name (MAP_CAMPAIGN), with campaign_key
@@ -91,7 +93,7 @@ def url_tags(url):
     return {k: q[k][0].strip() for k in TAG_KEYS if q.get(k) and q[k][0].strip()}
 
 
-DEFAULT_CLASS = {'Advertising': 'Investments', 'Affiliate': 'Investments', 'Organic': 'Inbound', 'Direct Sales': 'Inbound',
+DEFAULT_CLASS = {'Advertising': 'Investments', 'Partner': 'Investments', 'Known': 'Inbound', 'Organic': 'Inbound', 'Direct Sales': 'Inbound',
                  'Legacy': 'Inbound'}
 
 
@@ -213,6 +215,13 @@ def resolve(row, rules, maps):
     elif group == 'Web':
         # the record says web form or chat, but the URL is missing: a capture gap to fix at the form
         out['pro_capture_group'], out['capture_group_basis'] = 'Web', 'capture_method_no_url'
+    elif (row.get('ip_address') or '').strip():
+        # only a web submission carries the visitor's IP address: present means the website, whatever else is missing.
+        # Read as present or not; the address itself is never written anywhere.
+        out['pro_capture_group'], out['capture_group_basis'] = 'Web', 'ip_address'
+    elif (row.get('user_agent') or '').strip():
+        # the same for the browser's user agent: only a visit to a web page sends one
+        out['pro_capture_group'], out['capture_group_basis'] = 'Web', 'user_agent'
     else:
         out['pro_capture_group'], out['capture_group_basis'] = 'Non-Web', 'no_capture_url'
 
@@ -261,6 +270,10 @@ def resolve(row, rules, maps):
     med, mb = None, 'none'
     v, where = tag('utm_medium')
     raw_med = norm(v)
+    if raw_med == 'organic':
+        # a tag is never organic: organic is a visit that arrives with no tags, and PRO sets it from the referrer. A tag
+        # that says organic is dropped, the lead is read from its other evidence, and the fix list counts it
+        raw_med = None
     if raw_med and src:
         med = maps['medium'].get((src, raw_med))
         if med:
@@ -284,12 +297,20 @@ def resolve(row, rules, maps):
         cat, catb = 'Legacy', 'capture_method'
     elif method == 'Manual Entry':
         cat, catb = 'Direct Sales', 'capture_method'      # a rep created it: kept apart, because it converts differently
-    elif src == 'partner' or method == 'Referral':
-        cat, catb = 'Affiliate', 'source' if src == 'partner' else 'capture_method'
-    elif sb.startswith(('utm_source', 'click_id', 'capture_url')) and src in ad_sources and med not in ('organic', 'content'):
+    elif src == 'partner':
+        cat, catb = 'Partner', 'source'       # a partner's lead goes under partners. It isn't a referral
+    elif method == 'Referral':
+        cat, catb = 'Direct Sales', 'capture_method'      # tagged as a referral (usually a known rebate or payout to whoever sent it); sales works it
+    elif src == 'newsletter' or (med == 'content' and (sb.startswith(('utm_source', 'capture_url')) or mb.startswith(('utm_medium', 'capture_url:utm_medium')))):
+        # tagged but not paid (your own posts, your email): Known, on every platform. Organic is only a visit that
+        # arrived with no tags
+        cat, catb = 'Known', 'source' if src == 'newsletter' else 'medium'
+    elif sb.startswith(('utm_source', 'click_id', 'capture_url')) and src in ad_sources:
         cat, catb = 'Advertising', 'source'
-    elif src == 'newsletter' or (med in ('organic', 'content') and sb.startswith(('utm_source', 'capture_url'))):
-        cat, catb = 'Organic', 'source' if src == 'newsletter' else 'medium'
+    elif sb.startswith('referrer') and src in rules.get('paid_when_tagged', []) and mb.startswith(('utm_medium', 'capture_url:utm_medium')) and med != 'content':
+        # the referrer names the platform and a paid medium tag came with the visit: the tag makes it paid. A referrer
+        # alone is organic (below)
+        cat, catb = 'Advertising', 'referrer_with_paid_medium'
     elif sb.startswith(('form_default', 'in_app')) and form and form.get('built_for_category'):
         cat, catb = form['built_for_category'], 'form_default:' + form['form_id']
     elif sb.startswith('referrer'):

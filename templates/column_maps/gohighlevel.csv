@@ -1,0 +1,11 @@
+export_column,field,notes
+Contact Id,lead_id,Check against your export: the name of the ID column
+Created,received_at,Check against your export
+Source,capture_method,"How the contact arrived (a form, a chat widget, an ad platform's lead form): map your values in maps/MAP_CAPTURE.csv"
+Landing Page,capture_url,A custom field. The contact export does not carry the attribution fields today: fill a custom field from {{contact.attributionSource.url}} with a workflow and export that
+UTM Source,utm_source,"Custom fields, filled the same way"
+UTM Medium,utm_medium,
+UTM Campaign,utm_campaign,
+UTM Content,utm_content,
+UTM Term,utm_term,
+GCLID,gclid,Custom field

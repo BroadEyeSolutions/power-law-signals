@@ -1,0 +1,11 @@
+export_column,field,notes
+Record Id,lead_id,
+Created Time,received_at,
+Lead Status,lead_status,"Attempted to Contact, Contacted, Not Contacted, Pre-Qualified, Not Qualified, Junk Lead, Lost Lead ...: starter rows are in maps/MAP_STATUS.csv"
+Lead Source,capture_method,"The default picklist (Advertisement, Cold Call, Web Download, Chat, Trade Show ...) says how the lead arrived: map your values in maps/MAP_CAPTURE.csv"
+Referrer,referral_url,"Check it: on some web forms this holds the page the form was sent from, tags and all. If it does, map it to capture_url instead"
+UTM Source,utm_source,Custom fields
+UTM Medium,utm_medium,
+UTM Campaign,utm_campaign,
+UTM Content,utm_content,
+UTM Term,utm_term,

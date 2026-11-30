@@ -1,0 +1,14 @@
+export_column,field,notes
+Record ID,lead_id,"HubSpot keeps one contact per person, so the record ID is the person too"
+Create Date,received_at,When the contact was created
+First Page Seen,capture_url,"The first page of the first visit. It carries the tracking tags that brought them. If your forms write the page URL to a property of their own, map that property instead"
+First Referring Site,referral_url,
+Lead Status,lead_status,Through maps/MAP_STATUS.csv
+Lifecycle Stage,result_code,"Subscriber, Lead, Marketing Qualified Lead, Sales Qualified Lead, Opportunity, Customer: starter rows are in maps/MAP_STATUS.csv"
+Original Traffic Source,,"HubSpot's own category (Paid social, Organic search ...), not a source tag. Left out: the tags on the first page are the evidence"
+Original Traffic Source Drill-Down 1,,"HubSpot's reading of the source or the campaign, which changes by category. Left out for the same reason"
+UTM Source,utm_source,"Not a default HubSpot property. If your forms save the tags to properties, name them like this and they match"
+UTM Medium,utm_medium,
+UTM Campaign,utm_campaign,
+UTM Content,utm_content,
+UTM Term,utm_term,

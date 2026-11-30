@@ -1,0 +1,39 @@
+field,raw_value,label,stage,fraud,status,first_seen,notes
+lead_status,new_lead,Lead,lead,no,verified,2026-11-28,The blueprint's statuses (templates/lead_statuses.csv). Every CRM names its own: map yours here
+lead_status,new,Lead,lead,no,verified,2026-11-28,"Same, as many CRMs name it"
+lead_status,unconfirmed,Lead,lead,no,verified,2026-11-28,
+lead_status,confirmed,Lead,lead,no,verified,2026-11-28,
+lead_status,application_sent,Lead,lead,no,verified,2026-11-28,"The application is out, not back yet"
+lead_status,converted,Lead,submitted,no,verified,2026-11-28,"Converted to an opportunity: the furthest stage a lead status can show. Map your own submitted and approved statuses, or map their dates (submitted_at, approved_at)"
+lead_status,submitted,Lead,submitted,no,verified,2026-11-28,An application or quote went in
+lead_status,approved,Lead,approved,no,verified,2026-11-28,The account was approved or won
+lead_status,closed_won,Lead,approved,no,verified,2026-11-28,
+lead_status,non_qualified_permanent,Lead,lead,no,verified,2026-11-28,Lost: still a lead in every count
+lead_status,non_qualified_reviewable,Lead,lead,no,verified,2026-11-28,Lost for now
+lead_status,duplicate,Duplicate,lead,no,verified,2026-11-28,"Labeled, never deleted"
+lead_status,test,Test,lead,no,verified,2026-11-28,"Labeled, never deleted"
+lead_status,spam,Spam,lead,no,verified,2026-11-28,"Labeled, never deleted"
+lead_status,out_of_scope,OoS,lead,no,verified,2026-11-28,"Job seekers, existing customers asking for support"
+lead_status,fraud,Lead,lead,yes,verified,2026-11-28,"Still a lead, flagged, so fraud can be read by line"
+lead_status,open_not_contacted,Lead,lead,no,verified,2026-11-28,Salesforce default
+lead_status,working_contacted,Lead,lead,no,verified,2026-11-28,Salesforce default
+lead_status,closed_converted,Lead,submitted,no,verified,2026-11-28,Salesforce default: converted to an opportunity
+lead_status,closed_not_converted,Lead,lead,no,verified,2026-11-28,Salesforce default: lost
+lead_status,junk_lead,Spam,lead,no,verified,2026-11-28,Zoho default
+lead_status,not_qualified,Lead,lead,no,verified,2026-11-28,Zoho default: lost
+lead_status,lost_lead,Lead,lead,no,verified,2026-11-28,Zoho default
+lead_status,pre_qualified,Lead,lead,no,verified,2026-11-28,Zoho default
+lead_status,contacted,Lead,lead,no,verified,2026-11-28,Zoho default
+lead_status,not_contacted,Lead,lead,no,verified,2026-11-28,Zoho default
+lead_status,attempted_to_contact,Lead,lead,no,verified,2026-11-28,Zoho and HubSpot default
+result_code,subscriber,Lead,lead,no,verified,2026-11-28,HubSpot lifecycle stage
+result_code,lead,Lead,lead,no,verified,2026-11-28,HubSpot lifecycle stage
+result_code,marketing_qualified_lead,Lead,lead,no,verified,2026-11-28,HubSpot lifecycle stage
+result_code,sales_qualified_lead,Lead,lead,no,verified,2026-11-28,HubSpot lifecycle stage
+result_code,opportunity,Lead,submitted,no,verified,2026-11-28,HubSpot lifecycle stage: an opportunity is open
+result_code,customer,Lead,approved,no,verified,2026-11-28,HubSpot lifecycle stage
+lead_status,open_deal,Lead,lead,no,verified,2026-11-28,HubSpot lead status
+lead_status,in_progress,Lead,lead,no,verified,2026-11-28,HubSpot lead status
+lead_status,unqualified,Lead,lead,no,verified,2026-11-28,HubSpot lead status: lost
+lead_status,connected,Lead,lead,no,verified,2026-11-28,HubSpot lead status
+lead_status,bad_timing,Lead,lead,no,verified,2026-11-28,HubSpot lead status

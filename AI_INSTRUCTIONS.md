@@ -30,7 +30,11 @@ If the person wants the build itself (tagging, forms, the signal, what the platf
 4. **Don't guess.** Where the evidence runs out, the value is `zNAA`. A raw value no map knows stays unmapped until a person says what it is. You can suggest what a value means. You can't decide it.
 5. **Keep the data where it is.** The script runs on the user's computer and sends nothing anywhere. Don't send the export, the report or any row of them to another service, and don't put names, emails, phone numbers or addresses into the conversation.
 6. **Follow the resolver.** Don't change the order of evidence or a rule to make a number look better. If the user asks for something the method doesn't do, say so, and keep it apart from the report.
-7. **Give each book its own maps.** Copy `maps/` to the user's folder and pass it with `--maps`, so the maps this repository ships stay as they are.
+7. **Give each book its own maps, and start the company's maps empty.** Copy `maps/` to the user's folder and pass it with `--maps`, so the maps this repository ships stay as they are. Four of the copied maps hold the sample company's rows: `MAP_BRAND.csv`, `MAP_FORM.csv`, `MAP_CAMPAIGN.csv` and `MAP_SAID.csv`. Cut those four back to their header row before the first run. If you don't, the sample's brands, forms and campaigns decide the user's leads wherever an ID or a name happens to match, and nothing in the report says so. Keep the other four (`MAP_SOURCE.csv`, `MAP_MEDIUM.csv`, `MAP_CAPTURE.csv`, `MAP_STATUS.csv`): they hold the shared vocabulary.
+   ```
+   mkdir -p mybook && cp -r maps mybook/maps
+   for m in MAP_BRAND MAP_FORM MAP_CAMPAIGN MAP_SAID; do head -1 maps/$m.csv > mybook/maps/$m.csv; done
+   ```
 
 ## Putting the user's export in
 
@@ -77,6 +81,7 @@ Build a question list from the report before you interpret anything. Then ask.
 - Put it in the map's value column, set `status` to `verified`, and say in `notes` who gave it and when.
 - A person's correction to a value that's already mapped goes in `override`. It wins.
 - For suggestions the user agrees with, put `yes` in the `accept` column of `map_suggestions.csv` and run `python3 analysis/accept_suggestions.py report/map_suggestions.csv --maps mybook/maps --write`.
+- Never accept a suggestion on your own. The script writes an accepted row as `verified`, and `verified` means a person said yes. To show the user what your suggested answers would change, run them against a separate copy of the maps and mark every row there as proposed.
 - For raw values no suggestion covers, `python3 analysis/update_maps.py mybook/report/leads_resolved.csv --maps mybook/maps --write` appends them as `unverified` for the user to fill in. Leave off `--write` to see what it would add.
 - Both scripts back the maps up before they write, and only append.
 

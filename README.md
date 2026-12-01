@@ -103,6 +103,10 @@ python3 analysis/progressive.py analysis/sample/guide_book/crm_export.csv --colu
     --maps analysis/sample/guide_book/maps --out report_guide/
 ```
 
+Before your own export goes in, cut `maps/MAP_BRAND.csv`, `MAP_FORM.csv`, `MAP_CAMPAIGN.csv` and `MAP_SAID.csv` back to
+their header row. They ship with the sample company's rows, and its brands, forms and campaigns would decide your
+leads wherever an ID or a name happens to match. The other four maps hold the shared vocabulary and stay as they are.
+
 Then your own export, as CSV or .xlsx (.xlsx needs `pip install openpyxl`). If it comes from HubSpot, Salesforce,
 GoHighLevel, Zoho or Pipedrive, start from that CRM's preset:
 

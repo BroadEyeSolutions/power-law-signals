@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Make a synthetic CRM export with a known answer, to try progressive.py on first.  Broad Eye Solutions · Signals and Attribution Blueprint · MIT License
+"""Make a sample CRM export with a known answer, to try progressive.py on first.  Broad Eye Solutions · Signals and Attribution Blueprint · MIT License
 
-SYNTHETIC DATA. No real company, lead or person is in it: the names, emails and phones are placeholders.
+SAMPLE DATA. No real company, lead or person is in it: the names, emails and phones are placeholders.
 
     python3 analysis/sample/generate_crm_export.py
     python3 analysis/progressive.py analysis/sample/crm_export.csv --column-map templates/column_map.csv --out report/

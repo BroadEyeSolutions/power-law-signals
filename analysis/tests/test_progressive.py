@@ -1,4 +1,4 @@
-"""progressive.py against the synthetic CRM export, whose answer is known (analysis/sample/generate_crm_export.py)."""
+"""progressive.py against the sample CRM export, whose answer is known (analysis/sample/generate_crm_export.py)."""
 import contextlib
 import csv
 import glob

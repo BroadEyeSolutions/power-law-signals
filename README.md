@@ -11,6 +11,8 @@ This blueprint fixes both halves:
 
 It's how Broad Eye Solutions builds it for clients, as PRO (Performance Revenue Optimization). The docs, code and templates here are open source, under the MIT License.
 
+Two guides go with it. [Implementing Signals and Attribution for Power Law Businesses](https://powerlawperformance.com/resources/implementing-signals-and-attribution/) walks through the build, chapter by chapter. [Progressive Attribution](https://powerlawperformance.com/resources/progressive-attribution/) is the method its reports run on.
+
 ## The build
 
 | | Part | What it covers |
@@ -44,7 +46,7 @@ maps/                     the map files: brand, capture method, form, source, me
 analysis/                 progressive.py (progressive attribution on a CRM export, in one command), resolve_sources.py
                           (PRO fields, through the maps), update_maps.py (new raw values, for review), suggest_maps.py and
                           accept_suggestions.py (suggested map rows, and adding the ones you agree with), and generators
-                          for a synthetic lead book and a synthetic CRM export with a known answer
+                          for a sample lead book and a sample CRM export with a known answer
 templates/                capture fields, UTM vocabulary, tracking plan, funnel stages, lead statuses, signal register,
                           tie-outs, CRM fields, a column map, and column map presets for HubSpot, Salesforce, GoHighLevel,
                           Zoho and Pipedrive exports
@@ -66,12 +68,12 @@ Or download it as a ZIP from the green **Code** button on GitHub. Start with [th
 npm test                                     # unit tests (Node 20+ and Python 3.9+, no installs)
 npm run test:e2e                             # the example form in Chromium (first: npm i --no-save playwright && npx playwright install chromium)
 
-python3 analysis/sample/generate_sample.py   # a synthetic lead book
+python3 analysis/sample/generate_sample.py   # a sample lead book
 python3 analysis/resolve_sources.py analysis/sample/leads.csv --out analysis/sample/leads_resolved.csv
 python3 analysis/update_maps.py analysis/sample/leads.csv      # raw values the maps don't know yet
 ```
 
-The sample is synthetic. No real company, lead or account is in it. It isn't kept in the repository: the generator makes the same book every time.
+It's sample data: no real company, lead or account is in it. It isn't kept in the repository: the generator makes the same book every time.
 
 ## Run it on your CRM export
 
@@ -80,7 +82,7 @@ every layer from the best evidence each lead carries (or zNAA where there is non
 tracking, largest first. It runs on your computer and sends nothing anywhere. Personal columns (names, emails, phones,
 addresses) are left out of every file it writes, and nothing is written back to your CRM.
 
-Start with the synthetic export. It's shaped like a real one and every trap in it is planted a known number of times,
+Start with the sample export. It's shaped like a real one and every trap in it is planted a known number of times,
 so you can see what each output means before you run your own:
 
 ```
@@ -88,7 +90,7 @@ python3 analysis/sample/generate_crm_export.py
 python3 analysis/progressive.py analysis/sample/crm_export.csv --column-map templates/column_map.csv --out report/
 ```
 
-The [PROgressive Attribution](https://powerlawperformance.com/resources/progressive-attribution/) guide's illustrative
+The [Progressive Attribution](https://powerlawperformance.com/resources/progressive-attribution/) guide's illustrative
 book is here too, as a CRM export of 13,140 records. Run it and the report's own fields show the guide's numbers: 12,000
 leads after the 1,140 labeled records, the 4,950 records with no lead source, Brand 10,800, Web 7,200, the calls, events
 and lists, and `zNAA` where each trail stops. The script's opening lines say where each number shows up.
@@ -168,6 +170,11 @@ This blueprint gets the data into the right systems, with the IDs that join them
 This repository is the method and a working starter. Broad Eye Solutions runs the full build for clients: the tracking and form work across every site, the CRM pipeline and its fields, the platform setup, and PRO attribution across the CRM, every web form and each ad platform's spend, reported in ABPRO_ with every source and signal read by the above-average accounts it produces and the revenue they return.
 
 [broadeyesolutions.com](https://broadeyesolutions.com)
+
+## Related
+
+- [Power Law Forecasting: Revenue](https://github.com/BroadEyeSolutions/power-law-forecasting-revenue): the working files behind the guide Forecasting: Revenue, as an Excel workbook, CSV templates, an engine and instructions an AI can follow.
+- [Resources on powerlawperformance.com](https://powerlawperformance.com/resources/): the guides, the tools that run in your browser, and the templates as downloads.
 
 ---
 

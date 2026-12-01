@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Make a synthetic lead book to try the analysis on.  Broad Eye Solutions · Signals and Attribution Blueprint · MIT License
+"""Make a sample lead book to try the analysis on.  Broad Eye Solutions · Signals and Attribution Blueprint · MIT License
 
-SYNTHETIC DATA. No real company, lead or account is in it. It's built so the tools have something realistic to chew
+SAMPLE DATA. No real company, lead or account is in it. It's built so the tools have something realistic to chew
 on: messy tracking (missing parameters, in-app browsers, old spellings), a mix of forms and conversion points (web forms,
 chat, an ad platform's lead form through its integration, calls, rep-entered leads, a list), a sub-brand with its own site, and a planted signal (businesses with higher monthly sales become bigger accounts more often).
 
@@ -220,7 +220,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=['account_id', 'lead_id', 'revenue'])
         w.writeheader()
         w.writerows(accounts)
-    print(f'synthetic sample: {len(leads)} leads, {len(accounts)} accounts -> {HERE}')
+    print(f'sample: {len(leads)} leads, {len(accounts)} accounts -> {HERE}')
 
 
 if __name__ == '__main__':

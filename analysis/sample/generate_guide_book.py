@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Make the PROgressive Attribution guide's illustrative book as a CRM export.  Broad Eye Solutions · Signals and Attribution Blueprint · MIT License
+"""Make the Progressive Attribution guide's illustrative book as a CRM export.  Broad Eye Solutions · Signals and Attribution Blueprint · MIT License
 
-SYNTHETIC DATA. An invented lead book: no real company, lead or person is in it.
+SAMPLE DATA. An invented lead book: no real company, lead or person is in it.
 
     python3 analysis/sample/generate_guide_book.py
     python3 analysis/progressive.py analysis/sample/guide_book/crm_export.csv --column-map analysis/sample/guide_book/column_map.csv \\

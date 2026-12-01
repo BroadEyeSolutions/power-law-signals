@@ -13,6 +13,8 @@ It's how Broad Eye Solutions builds it for clients, as PRO (Performance Revenue 
 
 Two guides go with it. [Implementing Signals and Attribution for Power Law Businesses](https://powerlawperformance.com/resources/implementing-signals-and-attribution/) walks through the build, chapter by chapter. [Progressive Attribution](https://powerlawperformance.com/resources/progressive-attribution/) is the method its reports run on.
 
+Handing this to an AI assistant? Start it at [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md), also copied as `AGENTS.md` and `CLAUDE.md` so assistants that look for those find it. It proves the method on the sample book first, runs it on your export, and then asks you the questions the data can't answer.
+
 ## The build
 
 | | Part | What it covers |

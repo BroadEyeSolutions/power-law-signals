@@ -17,7 +17,7 @@ One list of every event and property, kept in `templates/tracking_plan.csv`. A n
 | `form_step_completed` | Each step of a multi-step form | `form_id`, `step` | Product analytics |
 | `lead_submitted` | The server confirmed the save | `event_id`, `lead_id`, `form_id`, `capture_method` (never the answers or their codes) | Product analytics, observation-only conversions. The record itself is already in the submission store |
 | `qualified_conversion` | The server said the answers cleared the line | `event_id`, `lead_id`, `value` | The conversion every ad platform bids on |
-| `application_submitted` | The full application saved, the commitment that opens the SQO on most funnels. Not a form step: each step of a multi-step form fires `form_step_completed`, and in an answers-first form the step that adds the contact details is the lead | `lead_id` | Product analytics. For a lead that qualified on the form, a later conversion, secondary until it has the volume to bid on ([section 5](05-tell-the-platforms.md)) |
+| `application_submitted` | The full application saved, the submission that opens the SQL on most funnels. Not a form step: each step of a multi-step form fires `form_step_completed`, and in an answers-first form the step that adds the contact details is the lead | `lead_id` | Product analytics. For a lead that qualified on the form, a later conversion, secondary until it has the volume to bid on ([section 5](05-tell-the-platforms.md)) |
 | `booking_link_clicked` | A meeting link clicked | `booking`, `location` | Product analytics |
 
 ## Which tool does what

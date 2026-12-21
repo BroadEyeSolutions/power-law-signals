@@ -5,9 +5,9 @@
  * (src/signal-rules.json). Runs in the browser (window.PLSSignal) and on the server (require / import).
  *
  *   evaluate(rules, answers) -> { codes, unknown, qualified }
- *     answers  { monthly_sales: '30k_to_100k', years_in_business: '1_to_3' }   (the option values from the form)
- *     codes    { monthly_sales: '1100', years_in_business: '1000' }           (null when an answer is missing or unknown)
- *     unknown  ['monthly_sales=30-100k']                                       (answers that matched no code: log these)
+ *     answers  { self_assessment: 'b_performance', years_in_business: '1_to_3' }   (the option values from the form)
+ *     codes    { self_assessment: '1100', years_in_business: '1000' }           (null when an answer is missing or unknown)
+ *     unknown  ['self_assessment=B performance']                                (answers that matched no code: log these)
  *
  * Match on option values, never on the visible label. A label edited for wording (a changed dash, a new currency
  * symbol) then can't silently break the rule.

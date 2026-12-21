@@ -7,14 +7,15 @@ Attribution says where a lead came from. A signal says what it's likely to be wo
 - **It's about the business, never the person.**
 - **It's known at the first form,** while it can still steer bidding, scoring and routing.
 - **It predicts value in your own book.** You check that before you act on it ([section 7](07-close-the-loop.md)).
-- **It costs the wrong lead more to give.** A declared monthly sales band takes seconds for anyone, but a booked call or a document upload takes effort a tire-kicker won't spend.
+- **It costs the wrong lead more to give.** A tapped answer takes seconds for anyone, but a booked call or a document upload takes effort a tire-kicker won't spend.
 - **The platforms allow it and the law permits it** (below).
 
 ## Candidates to test
 
 | Trait | Example question or field |
 |---|---|
-| Size | Average monthly sales, in bands. Number of locations. Number of employees |
+| Self-assessment | The sorting question: the lead says what kind of account it's going to be, with answers that line up with A, B, C or D performance |
+| Size | Number of locations. Number of employees |
 | Age | Time in business, in bands |
 | Presence | Do you have a website already? |
 | Intent | The amount or plan asked for. When they want to start |
@@ -40,14 +41,14 @@ A signal can only change the stages from the point where it's found onward ([sec
 
 Give each answer band a code that sorts in order. Each band adds one more `1`:
 
-| Average monthly sales | Option value on the form | Code |
+| Sorting question | Option value on the form | Code |
 |---|---|---|
-| Under $10,000 | `under_10k` | `0000` |
-| $10,000 to $30,000 | `10k_to_30k` | `1000` |
-| $30,000 to $100,000 | `30k_to_100k` | `1100` |
-| Over $100,000 | `over_100k` | `1110` |
+| D performance | `d_performance` | `0000` |
+| C performance | `c_performance` | `1000` |
+| B performance | `b_performance` | `1100` |
+| A performance | `a_performance` | `1110` |
 
-Then the line is one rule. "Starts with `11`" means $30,000 a month and up. Moving the line to $10,000 is a change from `11` to `1`, in one file, with nothing else touched. The raw answer stays on the lead in the CRM, and the code travels with it.
+The answers are where the lead says what kind of account it's going to be. Then the line is one rule. "Starts with `11`" means B performance and up. Moving the line to C and up is a change from `11` to `1`, in one file, with nothing else touched. The raw answer stays on the lead in the CRM, and the code travels with it.
 
 **Move the line by rule, once a month.** Every lead keeps its code, so you can count what each line would have produced over the last 30 days. Once the campaigns are consolidated, set the line once a month at the highest band that keeps every campaign at 45 or more qualified conversions in 30 days (the floor is 30, the aim is 60). Log every change as a row in the signal register ([section 7](07-close-the-loop.md)): the old line, the new one, the month it took effect and the counts behind it. A line that moves every week changes what the platform learns from every week.
 
@@ -56,7 +57,7 @@ The rule lives in one place, `src/signal-rules.json`, read by the server, which 
 ```json
 "qualified": {
   "all": [
-    { "question": "monthly_sales", "starts_with": "11" },
+    { "question": "self_assessment", "starts_with": "11" },
     { "question": "years_in_business", "starts_with": "1" }
   ]
 }

@@ -3,7 +3,7 @@
 
 SAMPLE DATA. No real company, lead or account is in it. It's built so the tools have something realistic to chew
 on: messy tracking (missing parameters, in-app browsers, old spellings), a mix of forms and conversion points (web forms,
-chat, an ad platform's lead form through its integration, calls, rep-entered leads, a list), a sub-brand with its own site, and a planted signal (businesses with higher monthly sales become bigger accounts more often).
+chat, an ad platform's lead form through its integration, calls, rep-entered leads, a list), a sub-brand with its own site, and a planted signal (leads that answer higher on the sorting question, A performance at the top, become bigger accounts more often).
 
     python3 analysis/sample/generate_sample.py      writes analysis/sample/leads.csv and accounts.csv
 
@@ -26,11 +26,11 @@ UA_FB = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.
 UA_SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
 UA_DESK = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36'
 
-BANDS = ['under_10k', '10k_to_30k', '30k_to_100k', 'over_100k']
+BANDS = ['d_performance', 'c_performance', 'b_performance', 'a_performance']
 YEARS = ['under_1', '1_to_3', '3_to_5', 'over_5']
 # chance a lead becomes an account, and the scale of its yearly revenue, by monthly-sales band (the planted signal)
-CONVERT = {'under_10k': 0.18, '10k_to_30k': 0.22, '30k_to_100k': 0.27, 'over_100k': 0.30}
-SCALE = {'under_10k': 1500, '10k_to_30k': 3500, '30k_to_100k': 11000, 'over_100k': 26000}
+CONVERT = {'d_performance': 0.18, 'c_performance': 0.22, 'b_performance': 0.27, 'a_performance': 0.30}
+SCALE = {'d_performance': 1500, 'c_performance': 3500, 'b_performance': 11000, 'a_performance': 26000}
 # campaign ids are fixed per campaign, the way the platforms issue them; each campaign runs a handful of ads.
 # lead-gen-lal-2612 and pmax-all have no row in maps/MAP_CAMPAIGN.csv, so update_maps.py has something to find.
 CAMPAIGN_IDS = {'lead-gen-revenue-2611': '120200000000101', 'lead-gen-broad-2611': '120200000000102',
@@ -57,12 +57,12 @@ def lead(i, when):
              utm_campaignid='', utm_adid='', gclid='', fbclid='', referral_url='', user_agent=UA_DESK, lead_status='new_lead', capture_url='')
     # the channel shapes the mix of businesses it brings in
     if kind == 'meta':
-        sales = pick([('under_10k', .42), ('10k_to_30k', .30), ('30k_to_100k', .20), ('over_100k', .08)])
+        sales = pick([('d_performance', .42), ('c_performance', .30), ('b_performance', .20), ('a_performance', .08)])
     elif kind == 'google':
-        sales = pick([('under_10k', .25), ('10k_to_30k', .30), ('30k_to_100k', .30), ('over_100k', .15)])
+        sales = pick([('d_performance', .25), ('c_performance', .30), ('b_performance', .30), ('a_performance', .15)])
     else:
-        sales = pick([('under_10k', .30), ('10k_to_30k', .30), ('30k_to_100k', .25), ('over_100k', .15)])
-    r['monthly_sales'] = sales
+        sales = pick([('d_performance', .30), ('c_performance', .30), ('b_performance', .25), ('a_performance', .15)])
+    r['self_assessment'] = sales
     r['years_in_business'] = pick([('under_1', .2), ('1_to_3', .35), ('3_to_5', .25), ('over_5', .2)])
 
     if kind == 'meta':
@@ -146,7 +146,7 @@ def is_test(r):
 
 
 STAGES = ['conversion', 'prospect', 'lead', 'mql', 'sal', 'sql', 'sqo', 'rqo', 'cw']
-MQL_BANDS = ('10k_to_30k', '30k_to_100k', 'over_100k')   # the sample's MQL rule: monthly sales of $10,000 and up
+MQL_BANDS = ('c_performance', 'b_performance', 'a_performance')   # the sample's MQL rule: the sorting question at C performance and up
 
 
 def stage_times(r):
@@ -165,7 +165,7 @@ def stage_times(r):
     if not excluded and (entered != 'prospect' or worked):   # a prospect becomes a lead only when it shows interest
         t_lead = t0 + timedelta(days=rng_t.uniform(1, 40)) if entered == 'prospect' else t0
         got['lead'] = t_lead
-        if r['monthly_sales'] in MQL_BANDS:
+        if r['self_assessment'] in MQL_BANDS:
             got['mql'] = t_lead                               # set by the qualifying rules; below them, a lead can still
                                                               # reach sales (a call, a chat) and skips MQL
         if worked:
@@ -196,7 +196,7 @@ def main():
         if r['lead_status'] in ('duplicate', 'out_of_scope') or is_test(r):
             r['stage'] = 'lead'
             continue
-        band = r['monthly_sales']
+        band = r['self_assessment']
         p = CONVERT[band] * (0.7 if r['years_in_business'] == 'under_1' else 1.0)
         # how far each lead got: contacted, application, funded (an account). Calls and referrals reach a person more often.
         reach = {'phone_call': 0.75, 'manual': 0.85, 'chat': 0.65, 'api': 0.40}.get(r['capture_method'], 0.55)

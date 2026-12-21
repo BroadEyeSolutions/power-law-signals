@@ -13,7 +13,7 @@ function post(fields, headers = {}) {
 }
 const base = {
   first_name: 'Ana', last_name: 'Ruiz', email: ' Ana@Example.COM ', phone: '(555) 010-2030', company: 'Ruiz Supply',
-  monthly_sales: '30k_to_100k', years_in_business: '3_to_5', consent: 'yes',
+  self_assessment: 'b_performance', years_in_business: '3_to_5', consent: 'yes',
   pls_event_id: 'evt-123', pls_utm_source: 'meta', pls_utm_adid: '120200000000001', pls_fbclid: 'IwAR-abc',
   pls_form_page: 'https://example.test/apply/?utm_source=meta&utm_medium=ig&utm_campaignid=120200000000101', pls_arrived_at: '2026-10-01T12:00:00.000Z', pls_form_id: 'WF-0001', pls_capture_method: 'web_form', pls_brand: 'EX'
 };
@@ -35,14 +35,14 @@ test('a lead that clears the line is saved first, then sent to Meta once, with t
   assert.deepEqual(order, ['save', 'meta']);
   assert.equal(out.lead_id, 'evt-123');
   assert.equal(out.qualified, true);
-  assert.deepEqual(out.codes, { monthly_sales: '1100', years_in_business: '1100' });
+  assert.deepEqual(out.codes, { self_assessment: '1100', years_in_business: '1100' });
   assert.equal(saved[0].email, 'ana@example.com');
   assert.equal(saved[0].tracking.utm_adid, '120200000000001');
   assert.equal(saved[0].form_id, 'WF-0001');
   assert.equal(saved[0].capture_url, 'https://example.test/apply/?utm_source=meta&utm_medium=ig&utm_campaignid=120200000000101', 'the capture URL keeps its tracking parameters');
   assert.equal(saved[0].capture_method, 'web_form');
   assert.equal(saved[0].brand, 'EX');
-  assert.deepEqual(saved[0].said, { monthly_sales: 'SA-0001', years_in_business: 'SA-0002' }, 'each answer keeps its question\'s SAID');
+  assert.deepEqual(saved[0].said, { self_assessment: 'SA-0001', years_in_business: 'SA-0002' }, 'each answer keeps its question\'s SAID');
   assert.equal(saved[0].consent, true);
   assert.equal(saved[0].consent_at, saved[0].received_at, 'consent is stamped when it was given');
   const ev = sent[0].body.data[0];
@@ -55,7 +55,7 @@ test('a lead that clears the line is saved first, then sent to Meta once, with t
   assert.deepEqual(ev.custom_data, { value: 250, currency: 'USD' });
   assert.ok(!sent[0].url.includes('access_token'), 'the token never goes in the address');
   assert.equal(sent[0].body.access_token, 'tok', 'the token goes in the body');
-  assert.ok(!JSON.stringify(sent[0].body).includes('30k_to_100k'), 'the answer never reaches the platform');
+  assert.ok(!JSON.stringify(sent[0].body).includes('b_performance'), 'the answer never reaches the platform');
   assert.ok(!JSON.stringify(sent[0].body).includes('1100'), 'nor its code');
 });
 
@@ -73,7 +73,7 @@ test('a lead that clears the line, from a visitor who opted out of tracking is s
 test('a lead below the line is saved and never sent', async () => {
   let sends = 0;
   const handle = createLeadHandler({ rules, save: async () => {}, send: [async () => { sends++; }] });
-  const out = await (await handle(post({ ...base, monthly_sales: '10k_to_30k' }))).json();
+  const out = await (await handle(post({ ...base, self_assessment: 'c_performance' }))).json();
   assert.equal(out.qualified, false);
   assert.equal(out.value, null);
   assert.equal(sends, 0);
@@ -86,7 +86,7 @@ test('every saved lead is forwarded to the CRM after the save, and a failed forw
     save: async () => { order.push('store'); },
     forward: [async () => { order.push('crm'); throw new Error('CRM down'); }]
   });
-  const res = await handle(post({ ...base, monthly_sales: 'under_10k' }));
+  const res = await handle(post({ ...base, self_assessment: 'd_performance' }));
   assert.equal(res.status, 200, 'the store has the submission, so the visitor sees a success');
   assert.deepEqual(order, ['store', 'crm'], 'below the line too: every lead goes to the CRM, after the store');
 });

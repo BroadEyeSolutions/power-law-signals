@@ -48,12 +48,12 @@ Demote any imported analytics form-submit action to secondary.
 
 | Submit with | `lead_submitted` | `qualified_conversion` | Meta Inquiry | Meta Lead | Google qualified |
 |---|---|---|---|---|---|
-| 30k_to_100k, 1_to_3 | fires | fires | fires once | fires once | fires once |
-| over_100k, under_1 | fires | no | fires once | no | no |
-| 10k_to_30k, over_5 | fires | no | fires once | no | no |
+| b_performance, 1_to_3 | fires | fires | fires once | fires once | fires once |
+| a_performance, under_1 | fires | no | fires once | no | no |
+| c_performance, over_5 | fires | no | fires once | no | no |
 
 Reload each thank-you page and visit it directly: nothing fires. Then check Meta Events Manager's Test Events (set `META_TEST_EVENT_CODE` on the endpoint) for one deduplicated `Lead`, and Google Tag Assistant for the conversion with its transaction ID. Publish only when every row matches.
 
 ## Codes in the data layer (opt-in)
 
-The server decides who qualifies, from `src/signal-rules.json`, and the container only routes the events. A team that wants the codes in analytics can turn them on with `PLS.wire(form, { pushCodes: true })`, which pushes `code_monthly_sales` and so on with both events. Never build a trigger on them: `qualified_conversion` is the only qualified trigger. Once the codes are in the data layer, every tag in the container can read them, so keep the container's tags to the ones you've checked.
+The server decides who qualifies, from `src/signal-rules.json`, and the container only routes the events. A team that wants the codes in analytics can turn them on with `PLS.wire(form, { pushCodes: true })`, which pushes `code_self_assessment` and so on with both events. Never build a trigger on them: `qualified_conversion` is the only qualified trigger. Once the codes are in the data layer, every tag in the container can read them, so keep the container's tags to the ones you've checked.

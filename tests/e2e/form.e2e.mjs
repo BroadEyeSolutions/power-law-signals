@@ -46,7 +46,7 @@ await page.fill('#last_name', 'Ruiz');
 await page.fill('#email', 'ana@example.com');
 await page.fill('#phone', '5550102030');
 await page.fill('#company', 'Ruiz Supply');
-await page.selectOption('#monthly_sales', '30k_to_100k');
+await page.selectOption('#self_assessment', 'b_performance');
 await page.selectOption('#years_in_business', '1_to_3');
 await page.check('input[name="consent"]');
 
@@ -78,9 +78,9 @@ assert.deepEqual(sent, [lead.lead_id], 'the server-side conversion went out once
 const names = layer.map((e) => e.event);
 assert.deepEqual(names, ['lead_submitted', 'qualified_conversion']);
 assert.ok(layer.every((e) => e.event_id === lead.lead_id), 'browser events carry the same id');
-assert.ok(!JSON.stringify(layer).includes('30k_to_100k'), 'the answer never enters the data layer');
+assert.ok(!JSON.stringify(layer).includes('b_performance'), 'the answer never enters the data layer');
 assert.ok(!JSON.stringify(layer).includes('code_'), 'nor its code, unless a team turns pushCodes on');
-assert.ok(!page.url().includes('30k') && !page.url().includes('?'), 'the thank-you page address carries nothing');
+assert.ok(!page.url().includes('performance') && !page.url().includes('?'), 'the thank-you page address carries nothing');
 
 // A reload of the thank-you page pushes nothing: the hand-off from the form was read once and removed.
 await page.reload();
@@ -109,7 +109,7 @@ await page2.fill('#last_name', 'Lee');
 await page2.fill('#email', 'bo@example.com');
 await page2.fill('#phone', '5550104040');
 await page2.fill('#company', 'Lee Tools');
-await page2.selectOption('#monthly_sales', '10k_to_30k');
+await page2.selectOption('#self_assessment', 'c_performance');
 await page2.selectOption('#years_in_business', '3_to_5');
 await page2.check('input[name="consent"]');
 const nav2 = page2.waitForURL('**/thank-you/');

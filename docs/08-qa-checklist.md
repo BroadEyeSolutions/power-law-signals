@@ -6,13 +6,13 @@
 - [ ] **The visit keeps its tags.** Land tagged, move two pages without tags, send the form: the lead carries the first page's tags.
 - [ ] **Every answer combination.** Send the form once per band of each question. Each one gets the right code, and only the combinations over the line come back `qualified: true`.
 
-  | monthly_sales | years_in_business | qualified |
+  | self_assessment | years_in_business | qualified |
   |---|---|---|
-  | under_10k | over_5 | no |
-  | 10k_to_30k | over_5 | no |
-  | 30k_to_100k | under_1 | no |
-  | 30k_to_100k | 1_to_3 | yes |
-  | over_100k | 3_to_5 | yes |
+  | d_performance | over_5 | no |
+  | c_performance | over_5 | no |
+  | b_performance | under_1 | no |
+  | b_performance | 1_to_3 | yes |
+  | a_performance | 3_to_5 | yes |
 
 - [ ] **One record per submission,** with the form ID, capture method, event ID and every tracking field.
 - [ ] **The store, then the CRM.** Every test submission lands in the submission store, and once in the CRM. Point the CRM forward at a broken address and send one: the visitor sees a success, and the store has it.
